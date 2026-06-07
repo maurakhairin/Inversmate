@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InversMate-Matrix E-Learning</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+        
+        <div id="page-dashboard" class="page-view active-page">
+            <header class="dashboard-header">
+                <h1 class="main-title">InversMate<span class="version-tag">v2.1</span></h1>
+                <p class="sub-badge">Pilih Modul untuk Eksplorasi Teoretis & Eksperimen</p>
+            </header>
+
+            <section class="dashboard-grid">
+                <button onclick="selectMateri(1)" class="bubble-menu"><span class="bubble-num">01</span> Pengenalan & Jenis Matriks</button>
+                <button onclick="selectMateri(2)" class="bubble-menu"><span class="bubble-num">02</span> Operasi & Sifat Determinan</button>
+                <button onclick="selectMateri(3)" class="bubble-menu"><span class="bubble-num">03</span> Eksistensi & Syarat Invers</button>
+                <button onclick="selectMateri(4)" class="bubble-menu"><span class="bubble-num">04</span> Invers Metode Adjoin</button>
+                <button onclick="selectMateri(5)" class="bubble-menu"><span class="bubble-num">05</span> Transformasi Aturan OBE</button>
+                <button onclick="selectMateri(6)" class="bubble-menu"><span class="bubble-num">06</span> Hubungan Det & Invers</button>
+                <button onclick="selectMateri(7)" class="bubble-menu"><span class="bubble-num">07</span> Aplikasi SPL & Kriptografi</button>
+            </section>
+        </div>
+
+        <div id="page-materi" class="page-view css-hidden">
+            <div class="page-header">
+                <button onclick="switchPage('dashboard')" class="back-btn">Kembali</button>
+                <span class="top-badge" id="materi-badge-top">Topik 01</span>
+            </div>
+
+            <div id="materi-render-target" class="custom-scroll">
+                </div>
+
+            <div class="materi-footer">
+                <div class="video-info-box">
+                    <span class="video-tag">Kuliah Pendamping</span>
+                    <p id="youtube-title">Memuat Judul...</p>
+                </div>
+                <div class="action-buttons">
+                    <a id="youtube-link-btn" href="" target="_blank" class="yt-btn">Tonton Video</a>
+                    <button id="materi-quiz-trigger" class="quiz-btn">Uji Kemampuan</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-kuis" class="page-view css-hidden">
+            <div class="quiz-header-box">
+                <div class="quiz-meta">
+                    <span id="quiz-badge">Interactive Quiz</span>
+                    <span id="quiz-progress">Soal 1/15</span>
+                </div>
+                <h2 id="quiz-topic-title">Topik Ujian</h2>
+            </div>
+
+            <div id="quiz-box">
+                <div id="question-text">Memuat pertanyaan...</div>
+                <div id="options-box" class="custom-scroll"></div>
+                <div class="quiz-footer-action">
+                    <div id="quiz-feedback"></div>
+                    <button id="next-btn" onclick="nextQuestion()" class="next-question-btn">Lanjut</button>
+                </div>
+            </div>
+
+            <div id="result-box" class="css-hidden">
+                <div class="victory-glow">🏅</div>
+                <h3>Sesi Evaluasi Selesai</h3>
+                <p class="result-sub">Berikut performa metrik penguasaan materi Anda:</p>
+                
+                <div class="score-board">
+                    <div class="score-card correct-card">
+                        <span class="card-label">Akurasi</span>
+                        <span id="res-correct">0 / 0</span>
+                    </div>
+                    <div class="score-card grade-card">
+                        <span class="card-label">Skor Indeks</span>
+                        <span id="res-grade">0</span>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button onclick="retakeQuiz()" class="retry-btn">Ulangi Tes</button>
+                    <button onclick="switchPage('dashboard')" class="home-btn">Dashboard</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
